@@ -7,7 +7,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 <BaseLayout title="Home">
   <MainCard
     title="欢迎来到我的博客"
-    description="一名地信专业学生，分享 GIS 开发实践、前端技术探索、地信学习笔记，记录从理论到项目的成长之路。"
+    description="GIS 全栈开发工程师，专注 WebGIS 与前后端空间应用开发，正在深入学习 AI Agent，记录项目实战与技术成长。"
     textOverlay="HOME"
     infoIcon="lucide:info"
   >
@@ -44,7 +44,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6"
           >
             <Icon name="lucide:compass" class="w-4 h-4" />
-            <span>WebGIS Developer & Explorer</span>
+            <span>GIS 全栈开发工程师 / Learning AI Agent</span>
           </div>
 
           <!-- 主标题：强调核心关键词 -->
@@ -52,11 +52,11 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             class="text-3xl md:text-5xl font-bold mb-5 leading-tight tracking-tight"
           >
             探索<span
-              class="bg-gradient-to-r from-blue-500 to-cyan-600 bg-clip-text text-transparent"
+              class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
               >空间数据</span
             >与<span
-              class="bg-gradient-to-r from-blue-500 to-cyan-600 bg-clip-text text-transparent"
-              >现代前端</span
+              class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
+              >全栈工程</span
             >的交汇
           </h1>
 
@@ -64,9 +64,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           <p
             class="text-lg md:text-xl text-base-content/70 max-w-2xl mb-8 leading-relaxed"
           >
-            我是 Atticus，专注于 WebGIS 开发与空间可视化。在这里，我分享从
-            OGC 标准到 Vue/TS
-            工程化的实战心得，记录用代码重塑地理智慧的技术之旅。
+            我是 Atticus，一名 GIS 全栈开发工程师，专注于 WebGIS、空间数据服务与前后端工程实践，目前正在深入学习 AI Agent，记录从空间计算到智能应用的技术之旅。
           </p>
 
           <!-- 行动按钮组 -->
@@ -91,7 +89,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
             <!-- 辅助入口 -->
             <a
-              href="#blog"
+              href="/blog"
               class="btn btn-ghost gap-2 text-base-content/60 hover:text-primary"
             >
               <Icon name="lucide:book-open" class="w-5 h-5" />
@@ -99,7 +97,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             </a>
 
             <a
-              href="https://github.com/Attcius"
+              href="https://github.com/Atticus0723"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-ghost gap-2 text-base-content/60 hover:text-primary"
@@ -109,13 +107,23 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             </a>
 
             <a
-              href="https://gitee.com/zoey0723"
+              href="https://gitee.com/Atticus0723"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-ghost gap-2 text-base-content/60 hover:text-primary"
             >
               <Icon name="simple-icons:gitee" class="w-5 h-5" />
               <span>Gitee</span>
+            </a>
+
+            <a
+              href="https://space.bilibili.com/125111176"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost gap-2 text-base-content/60 hover:text-primary"
+            >
+              <Icon name="simple-icons:bilibili" class="w-5 h-5" />
+              <span>BiliBili</span>
             </a>
           </div>
 
@@ -140,7 +148,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
       <!-- Focus Areas Section (Bento Grid Layout) -->
       <section id="projects" class="py-8 bg-base-100">
-        <div class="max-w-5xl mx-auto px-4">
+        <div class="w-full px-2 md:px-4">
           <h2
             class="text-3xl font-bold text-center mb-8 flex items-center gap-2 text-primary"
           >
@@ -154,107 +162,78 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             <div
               class="md:col-span-2 bg-base-200 rounded-lg p-8 flex flex-col justify-center hover:bg-base-300/50 transition-colors"
             >
-              <h3 class="text-2xl font-bold mb-4">探索空间与代码的交汇点</h3>
-              <p class="text-base-content/80 leading-relaxed">
-                我是 Atticus，一名专注 WebGIS
-                与前端工程的开发者。我相信地理空间数据的力量不应局限于桌面软件，通过现代
-                Web 技术（Vue, OpenLayers, PostGIS）与 AI
-                工具的深度融合，我致力于构建优雅、高效且具有互操作性的空间应用，让复杂的空间逻辑在浏览器中焕发生机。
+              <h3 class="text-2xl font-bold mb-4">探索空间、全栈与 AI Agent 的交汇点</h3>
+              <p class="text-base-content/80 leading-relaxed indent-8">
+                我是 Atticus，一名专注于 WebGIS 与前后端全栈开发的 GIS 工程师。我相信地理空间数据的价值不应局限于桌面软件——通过现代 Web 全栈技术（Vue、OpenLayers、Node.js、PostGIS）与 AI 编程、AI Agent 工作流的深度融合，我致力于构建高效、可互操作且更具智能交互能力的空间应用，让复杂的空间逻辑在浏览器与智能体中焕发生机。
               </p>
             </div>
 
-            <!-- 右上角：卡片1-GIS开发 -->
+            <!-- 右上角：卡片1-WebGIS开发 -->
             <div
-              class="bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col justify-between border border-base-300/50"
+              class="bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col justify-between border border-base-300/60"
             >
               <div>
                 <div
-                  class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center mb-4"
+                  class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center mb-4"
                 >
                   <Icon name="lucide:globe" class="w-6 h-6" />
                 </div>
-                <h4 class="text-xl font-bold mb-2">GIS 开发</h4>
-                <p class="text-gray-600 text-sm">
-                  深耕 OGC 标准，熟练使用 OpenLayers / GeoServer 构建 WebGIS
-                  应用，具备 WFS-T 交互与三维数据加载实战经验。
+                <h4 class="text-xl font-bold mb-2">WebGIS 与空间引擎</h4>
+                <p class="text-base-content/75 text-sm leading-relaxed">
+                  深耕 OGC 标准协议，熟练使用 OpenLayers / Cesium / GeoServer 构建二三维 WebGIS 应用，具备 WFS-T 要素编辑与 3D Tiles 交互实战经验。
                 </p>
               </div>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded"
-                  >OpenLayers</span
-                >
-                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded"
-                  >GeoServer</span
-                >
-                <span class="bg-blue-50 text-blue-700 text-xs px-2 py-1 rounded"
-                  >OGC</span
-                >
+                <span class="badge badge-sm bg-primary/10 text-primary border-none">OpenLayers</span>
+                <span class="badge badge-sm bg-primary/10 text-primary border-none">Cesium</span>
+                <span class="badge badge-sm bg-primary/10 text-primary border-none">GeoServer</span>
+                <span class="badge badge-sm bg-primary/10 text-primary border-none">OGC</span>
               </div>
             </div>
 
-            <!-- 左下角：卡片2-前端技术 -->
+            <!-- 左下角：卡片2-全栈工程开发 -->
             <div
-              class="bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col justify-between border border-base-300/50"
+              class="bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col justify-between border border-base-300/60"
             >
               <div>
                 <div
-                  class="w-10 h-10 rounded-lg bg-green-100 text-green-600 flex items-center justify-center mb-4"
+                  class="w-10 h-10 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center mb-4"
                 >
                   <Icon name="lucide:layout" class="w-6 h-6" />
                 </div>
-                <h4 class="text-xl font-bold mb-2">前端技术</h4>
-                <p class="text-gray-600 text-sm">
-                  以 Vue.js 为核心，结合 Vite 与 TypeScript
-                  构建高效响应式应用，深度拥抱 AI
-                  辅助编程，注重组件化与工程化实践。
+                <h4 class="text-xl font-bold mb-2">全栈工程开发</h4>
+                <p class="text-base-content/75 text-sm leading-relaxed">
+                  以 Vue 3、TypeScript 与 Vite 构建高可维护前端，并结合 Node.js / Express 与 PostgreSQL 打通服务端接口与数据持久化链路。
                 </p>
               </div>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span
-                  class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded"
-                  >Vue.js</span
-                >
-                <span
-                  class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded"
-                  >TypeScript</span
-                >
-                <span
-                  class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded"
-                  >Vite</span
-                >
+                <span class="badge badge-sm bg-secondary/10 text-secondary border-none">Vue 3</span>
+                <span class="badge badge-sm bg-secondary/10 text-secondary border-none">TypeScript</span>
+                <span class="badge badge-sm bg-secondary/10 text-secondary border-none">Node.js</span>
+                <span class="badge badge-sm bg-secondary/10 text-secondary border-none">Express</span>
               </div>
             </div>
 
-            <!-- 右下角：卡片3-空间分析 (横跨2列，内部左右布局) -->
+            <!-- 右下角：卡片3-空间分析与 AI Agent (横跨2列，内部左右布局) -->
             <div
-              class="md:col-span-2 bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col md:flex-row gap-6 border border-base-300/50"
+              class="md:col-span-2 bg-base-100 rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow flex flex-col md:flex-row gap-6 border border-base-300/60"
             >
               <!-- 左侧文字 -->
               <div class="flex-1">
                 <div
-                  class="w-10 h-10 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center mb-4"
+                  class="w-10 h-10 rounded-lg bg-accent/15 text-accent flex items-center justify-center mb-4"
                 >
                   <Icon name="lucide:scan" class="w-6 h-6" />
                 </div>
-                <h4 class="text-xl font-bold mb-2">空间分析</h4>
-                <p class="text-gray-600 text-sm">
-                  打通前后端空间计算链路，结合 PostGIS 与 Turf.js
-                  实现数据入库、服务发布与前端可视化分析的闭环，具备桌面端与 B/S
-                  联合建模能力。
+                <h4 class="text-xl font-bold mb-2">空间分析与 AI Agent 探索</h4>
+                <p class="text-base-content/75 text-sm leading-relaxed">
+                  打通 PostGIS、WPS 与 Turf.js 的前后端空间计算闭环；同时持续深耕 AI 编程与 AI Agent 实践，探索 MCP 工具调用与智能体在空间业务中的落地方式。
                 </p>
                 <div class="mt-4 flex flex-wrap gap-2">
-                  <span
-                    class="bg-purple-50 text-purple-700 text-xs px-2 py-1 rounded"
-                    >PostGIS</span
-                  >
-                  <span
-                    class="bg-purple-50 text-purple-700 text-xs px-2 py-1 rounded"
-                    >Turf.js</span
-                  >
-                  <span
-                    class="bg-purple-50 text-purple-700 text-xs px-2 py-1 rounded"
-                    >ArcPy</span
-                  >
+                  <span class="badge badge-sm bg-accent/10 text-accent border-none">PostGIS</span>
+                  <span class="badge badge-sm bg-accent/10 text-accent border-none">Turf.js</span>
+                  <span class="badge badge-sm bg-accent/10 text-accent border-none">MCP / Skill</span>
+                  <span class="badge badge-sm bg-accent/10 text-accent border-none">AI Agent</span>
                 </div>
               </div>
               <!-- 右侧装饰性图标/留白，增加设计感 -->

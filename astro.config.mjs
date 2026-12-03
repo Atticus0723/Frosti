@@ -30,7 +30,9 @@ export default defineConfig({
     styleOverrides: {
       borderRadius: "0.75rem",
     },
-  }), mdx(), icon(), terser({
+  }), mdx(), icon({
+    iconDir: "src/icons",
+  }), terser({
     compress: true,
     mangle: true,
   }), sitemap(), tailwind({

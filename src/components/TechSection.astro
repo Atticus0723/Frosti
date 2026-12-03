@@ -1,8 +1,8 @@
 ---
 // src/components/TechSection.astro
 import { Icon } from "astro-icon/components";
-import TechItem from './TechItem.astro';
 import type { TechItem as TechItemType } from "@/data/techStack";
+import TechItem from "./TechItem.astro";
 
 interface Props {
   title: string;
@@ -13,12 +13,15 @@ interface Props {
 const { title, iconName, items } = Astro.props;
 ---
 
-<div>
-  <h3 class="text-xl font-semibold mb-4 flex items-center gap-2 text-base-content/90">
-    <Icon name={iconName} class="w-5 h-5 text-primary" />
-    <span>{title}</span>
-  </h3>
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1 divide-y divide-base-200">
+<div class="space-y-3">
+  <div class="flex items-center justify-between gap-2">
+    <h3 class="text-lg font-semibold flex items-center gap-2 text-base-content/90">
+      <Icon name={iconName} class="w-5 h-5 text-primary" />
+      <span>{title}</span>
+    </h3>
+    <span class="text-xs text-base-content/50 font-mono">{items.length}</span>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
     {items.map((tech) => (
       <TechItem {...tech} />
     ))}

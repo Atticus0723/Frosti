@@ -2,7 +2,7 @@
 site:
   tab: Atticus的个人博客 # 浏览器标签栏上显示的文本
   title: Atticus的个人博客 # 网站的标题
-  description: 一名地理信息科学(gis)的学生，喜欢分享自己的学习经历和项目经验。 # 网站的描述，用于SEO等
+  description: GIS 全栈开发工程师，专注 WebGIS 与空间数据应用开发，正在深入学习 AI Agent，分享项目实战与技术成长。 # 网站的描述，用于SEO等
   language: zh # 网站的语言，例如 "en" 是英文
   favicon: /favicon.ico # 网站的图标，用于浏览器标签栏和其他地方显示
   theme: # 更多主题
@@ -34,15 +34,15 @@ site:
           href: /blog
           svg: "material-symbols:ink-pen-outline-rounded"
           target: _self
-        - id: documentation
-          text: 文档
-          href: /blog/category/Documentation
-          svg: "material-symbols:unknown-document-outline-rounded"
-          target: _self
-        - id: examples
-          text: 示例
-          href: /blog/category/Examples
+        - id: development
+          text: 开发日志
+          href: /blog/category/Development
           svg: "material-symbols:deployed-code-outline"
+          target: _self
+        - id: webgis
+          text: WebGIS
+          href: /blog/category/WebGIS
+          svg: "material-symbols:language"
           target: _self
         # 子菜单项配置
     - id: project
@@ -68,11 +68,11 @@ user:
   avatar: /profile.png # 用户头像路径
   sidebar: # 侧边栏配置
     social:
-      - href: "https://github.com/Attcius"
+      - href: "https://github.com/Atticus0723"
         ariaLabel: GitHub
         title: GitHub
         svg: "ri:github-line"
-      - href: "https://gitee.com/zoey0723"
+      - href: "https://gitee.com/Atticus0723"
         ariaLabel: Gitee
         title: Gitee
         svg: "simple-icons:gitee"
@@ -82,11 +82,11 @@ user:
         svg: "ri:bilibili-line"
   footer:
     social:
-      - href: "https://github.com/Attcius"
+      - href: "https://github.com/Atticus0723"
         ariaLabel: GitHub
         title: GitHub
         svg: "ri:github-line"
-      - href: "https://gitee.com/zoey0723"
+      - href: "https://gitee.com/Atticus0723"
         ariaLabel: Gitee
         title: Gitee
         svg: "simple-icons:gitee"

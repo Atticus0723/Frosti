@@ -4,6 +4,7 @@ import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
 import Navbar from "@components/Navbar.astro";
 import Sidebar from "@components/Sidebar.astro";
+import TOCBar from "@components/sidebar/TOCBar.astro";
 import MobileTOC from "@components/widgets/MobileTOC.astro";
 import {
   SITE_DESCRIPTION,
@@ -23,6 +24,8 @@ const {
   showTOC = false,
   isIndexed = true,
 } = Astro.props;
+
+const hasTOC = showTOC && headings.length > 0;
 ---
 
 <!doctype html>
@@ -64,20 +67,36 @@ const {
   <body class="flex flex-col min-h-screen" {...isIndexed ? { "data-pagefind-body": true } : {}}>
     <Navbar />
 
-    <div class="max-w-6xl mx-auto w-full flex-grow">
-      <div class="grid grid-cols-1 md:grid-cols-5 lg:grid-cols-4 gap-4 p-4 h-full">
+    <div class="max-w-[1480px] mx-auto w-full flex-grow px-4 lg:px-6">
+      <div
+        class:list={[
+          "grid grid-cols-1 gap-4 lg:gap-6 py-4 h-full items-start",
+          hasTOC
+            ? "md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_240px] 2xl:grid-cols-[272px_minmax(0,1fr)_260px]"
+            : "md:grid-cols-[180px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[272px_minmax(0,1fr)]",
+        ]}
+      >
         <main
-          class="col-span-1 md:col-span-4 lg:col-span-3 bg-transparent order-1 md:order-2 mt-16 md:mt-0 flex flex-col gap-4"
+          class="min-w-0 bg-transparent order-1 md:order-2 mt-16 md:mt-0 flex flex-col gap-4"
         >
           <div class="flex-grow flex flex-col gap-4">
             <slot />
           </div>
           <Footer />
         </main>
-        <aside class="col-span-1 bg-transparent order-2 md:order-1 md:top-4">
-          <Sidebar headings={headings} showTOC={showTOC} />
+        <aside
+          class="min-w-0 bg-transparent order-2 md:order-1 md:sticky md:top-4 md:self-start md:max-h-[calc(100vh-2rem)] md:overflow-y-auto scrollbar-none md:px-1 md:-mx-1 md:pb-6"
+        >
+          <Sidebar />
           <slot name="sidebar" />
         </aside>
+        {
+          hasTOC && (
+            <aside class="hidden xl:block xl:order-3 min-w-0 bg-transparent xl:sticky xl:top-4 xl:self-start">
+              <TOCBar headings={headings} showTOC={showTOC} />
+            </aside>
+          )
+        }
       </div>
     </div>
 

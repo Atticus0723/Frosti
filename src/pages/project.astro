@@ -3,61 +3,352 @@ import { Icon } from "astro-icon/components";
 import MainCard from "@/components/MainCard.astro";
 import ProjectFeatureCard from "@/components/project/ProjectFeatureCard.astro";
 import ProjectNormalCard from "@/components/project/ProjectNormalCard.astro";
+import { PROJECT_CATEGORY_META, projects } from "@/data/projects";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { projects } from "@/data/projects";
-// 定义分类的元数据（标题和图标）
-const categories = [
-  { key: "gis", title: "GIS & Spatial", icon: "lucide:map" },
-  { key: "frontend", title: "Frontend Development", icon: "lucide:monitor-smartphone" },
-  { key: "other", title: "Other Experiments", icon: "lucide:flask-conical" },
-] as const;
-// 根据分类过滤项目
-const getProjectsByCategory = (category: string) => projects.filter((p) => p.category === category);
----
 
+const featuredProjects = projects.filter((p) => p.tier === "featured");
+const standardProjects = projects.filter((p) => p.tier === "standard");
+const archiveProjects = projects.filter((p) => p.tier === "archive");
+
+const liveCount = projects.filter((p) => Boolean(p.demo)).length;
+const videoCount = projects.filter((p) => Boolean(p.video)).length;
+
+const categoryFilters = (
+  Object.keys(PROJECT_CATEGORY_META) as Array<keyof typeof PROJECT_CATEGORY_META>
+)
+  .map((key) => ({
+    key: `cat:${key}`,
+    label: PROJECT_CATEGORY_META[key].label,
+    icon: PROJECT_CATEGORY_META[key].icon,
+    count: projects.filter((p) => p.category === key).length,
+  }))
+  .filter((item) => item.count > 0);
+
+const filters = [
+  { key: "all", label: "全部", icon: "lucide:sparkles", count: projects.length },
+  ...categoryFilters,
+  ...(liveCount > 0
+    ? [
+        {
+          key: "live",
+          label: "已上线",
+          icon: "lucide:external-link",
+          count: liveCount,
+        },
+      ]
+    : []),
+  ...(videoCount > 0
+    ? [
+        {
+          key: "video",
+          label: "演示视频",
+          icon: "lucide:circle-play",
+          count: videoCount,
+        },
+      ]
+    : []),
+];
+---
 
 <BaseLayout title="Projects">
   <MainCard
     title="项目"
-    description="项目"
+    description="个人原创与深度二开项目，按代表作、实战专题与练手归档分层展示。"
     textOverlay="PROJECTS"
     infoIcon="lucide:code-2"
   >
-    {categories.map((cat) => {
-      const catProjects = getProjectsByCategory(cat.key);
-      
-      // 如果该分类下没有项目，就不渲染这个板块
-      if (catProjects.length === 0) return null;
+    <div id="projects-root" class="space-y-10">
+      <!-- 顶部轻量筛选条 -->
+      <div
+        class="flex flex-wrap items-center gap-2 pb-4 border-b border-base-300/80"
+        role="tablist"
+        aria-label="项目筛选"
+      >
+        {
+          filters.map((item, idx) => (
+            <button
+              type="button"
+              data-project-filter={item.key}
+              class:list={[
+                "btn btn-sm gap-1.5 rounded-full transition-all",
+                idx === 0
+                  ? "btn-primary"
+                  : "btn-ghost bg-base-200/70 text-base-content/75 hover:bg-base-200",
+              ]}
+            >
+              <Icon name={item.icon} class="w-3.5 h-3.5" />
+              <span>{item.label}</span>
+              <span class="text-xs opacity-75 font-mono">{item.count}</span>
+            </button>
+          ))
+        }
+      </div>
 
-      return (
-        <section class="py-4 mt-8">
-          <h2 class="text-2xl font-bold mb-2 flex items-center gap-2">
-            <Icon name={cat.icon} class="w-6 h-6 text-primary" />
-            <span>{cat.title}</span>
-          </h2>
-
-          {/* 判断是否有 featured 项目，决定用哪种布局 */}
-          {catProjects.some((p) => p.featured) ? (
-            // 如果有大卡片项目，使用单列布局混合渲染
-            <div class="space-y-6 mt-6">
-              {catProjects.map((project) =>
-                project.featured ? (
-                  <ProjectFeatureCard {project} />
-                ) : (
-                  <ProjectNormalCard {project} />
-                )
-              )}
+      <!-- 第一层：精选代表作 -->
+      {
+        featuredProjects.length > 0 && (
+          <section data-tier-section="featured" class="space-y-5">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                  <Icon name="lucide:star" class="w-6 h-6 text-primary" />
+                  <span>精选代表作</span>
+                </h2>
+                <p class="text-sm text-base-content/65 mt-1">
+                  核心 WebGIS 与全栈 AI 作品，优先提供在线体验或演示入口
+                </p>
+              </div>
             </div>
-          ) : (
-            // 如果全是普通项目，使用网格布局
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-              {catProjects.map((project) => (
+
+            <div class="space-y-6">
+              {featuredProjects.map((project) => (
+                <ProjectFeatureCard {project} />
+              ))}
+            </div>
+          </section>
+        )
+      }
+
+      <!-- 第二层：实战与专题项目 -->
+      {
+        standardProjects.length > 0 && (
+          <section data-tier-section="standard" class="space-y-5">
+            <div>
+              <h2 class="text-2xl font-bold flex items-center gap-2">
+                <Icon name="lucide:layers" class="w-6 h-6 text-primary" />
+                <span>实战与专题项目</span>
+              </h2>
+              <p class="text-sm text-base-content/65 mt-1">
+                三维实验与持续迭代中的工程实践
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {standardProjects.map((project) => (
                 <ProjectNormalCard {project} />
               ))}
             </div>
-          )}
-        </section>
-      );
-    })}
+          </section>
+        )
+      }
+
+      <!-- 第三层：练手与归档实验（默认折叠，不抢代表作风头） -->
+      {
+        archiveProjects.length > 0 && (
+          <section data-tier-section="archive">
+            <details
+              id="archive-projects-details"
+              class="group rounded-xl border border-base-300/80 bg-base-200/35 overflow-hidden"
+            >
+              <summary class="flex items-center justify-between gap-3 px-5 py-4 cursor-pointer list-none hover:bg-base-200/60 transition-colors">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <Icon
+                    name="lucide:archive"
+                    class="w-5 h-5 text-base-content/60 shrink-0"
+                  />
+                  <span class="font-semibold text-base-content/85">
+                    练手与归档实验
+                  </span>
+                  <span class="badge badge-sm badge-ghost font-mono">
+                    {archiveProjects.length}
+                  </span>
+                  <span class="hidden sm:inline text-xs text-base-content/55">
+                    早期技术探索与暂停项目，点击展开查看
+                  </span>
+                </div>
+                <Icon
+                  name="lucide:chevron-down"
+                  class="w-5 h-5 text-base-content/60 shrink-0 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+
+              <div class="p-5 pt-2 border-t border-base-300/60">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {archiveProjects.map((project) => (
+                    <ProjectNormalCard {project} compact={true} />
+                  ))}
+                </div>
+              </div>
+            </details>
+          </section>
+        )
+      }
+
+      <!-- 空状态提示 -->
+      <div
+        id="projects-empty"
+        class="hidden py-12 text-center text-base-content/60 rounded-xl border border-dashed border-base-300"
+      >
+        暂无符合当前筛选条件的项目
+      </div>
+    </div>
   </MainCard>
 </BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const root = document.getElementById("projects-root");
+    if (!root) return;
+
+    const filterButtons = Array.from(
+      root.querySelectorAll<HTMLButtonElement>("[data-project-filter]"),
+    );
+    const cards = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-project-card]"),
+    );
+    const sections = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-tier-section]"),
+    );
+    const archiveDetails = document.getElementById(
+      "archive-projects-details",
+    ) as HTMLDetailsElement | null;
+    const emptyState = document.getElementById("projects-empty");
+
+    const matchesFilter = (card: HTMLElement, filterKey: string): boolean => {
+      if (filterKey === "all") return true;
+      if (filterKey === "live") return card.dataset.hasDemo === "true";
+      if (filterKey === "video") return card.dataset.hasVideo === "true";
+      if (filterKey.startsWith("cat:")) {
+        return card.dataset.category === filterKey.slice(4);
+      }
+      return true;
+    };
+
+    const applyFilter = (filterKey: string) => {
+      filterButtons.forEach((btn) => {
+        const isActive = btn.dataset.projectFilter === filterKey;
+        btn.classList.toggle("btn-primary", isActive);
+        btn.classList.toggle("btn-ghost", !isActive);
+        btn.classList.toggle("bg-base-200/70", !isActive);
+        btn.classList.toggle("text-base-content/75", !isActive);
+      });
+
+      let visibleTotal = 0;
+      cards.forEach((card) => {
+        const show = matchesFilter(card, filterKey);
+        card.classList.toggle("hidden", !show);
+        if (show) visibleTotal += 1;
+      });
+
+      sections.forEach((sec) => {
+        const visibleInSec = sec.querySelectorAll(
+          "[data-project-card]:not(.hidden)",
+        ).length;
+        sec.classList.toggle("hidden", visibleInSec === 0);
+
+        if (sec.dataset.tierSection === "archive" && archiveDetails) {
+          archiveDetails.open = filterKey !== "all" && visibleInSec > 0;
+        }
+      });
+
+      emptyState?.classList.toggle("hidden", visibleTotal > 0);
+    };
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.dataset.projectFilter || "all");
+      });
+    });
+
+    // 异步拉取 GitHub / Gitee 仓库 Star 与 Fork 数（带 30 分钟 sessionStorage 缓存）
+    const CACHE_TTL_MS = 30 * 60 * 1000;
+    const formatCount = (n: number): string =>
+      n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k` : String(n);
+
+    const fetchRepoApi = async (
+      url: string,
+    ): Promise<{ stars: number; forks: number } | null> => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 5000);
+      try {
+        const resp = await fetch(url, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+        });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (
+          typeof data?.stargazers_count === "number" &&
+          typeof data?.forks_count === "number"
+        ) {
+          return {
+            stars: data.stargazers_count,
+            forks: data.forks_count,
+          };
+        }
+        return null;
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const getRepoStats = async (
+      githubRepo?: string,
+      giteeRepo?: string,
+    ): Promise<{ stars: number; forks: number } | null> => {
+      const cacheKey = `frosti:repo-stats:${githubRepo || giteeRepo}`;
+      try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) {
+          const parsed = JSON.parse(cached) as {
+            stars: number;
+            forks: number;
+            ts: number;
+          };
+          if (Date.now() - parsed.ts < CACHE_TTL_MS) {
+            return { stars: parsed.stars, forks: parsed.forks };
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+
+      let result: { stars: number; forks: number } | null = null;
+      if (githubRepo) {
+        result = await fetchRepoApi(
+          `https://api.github.com/repos/${githubRepo}`,
+        );
+      }
+      if (!result && giteeRepo) {
+        result = await fetchRepoApi(
+          `https://gitee.com/api/v5/repos/${giteeRepo}`,
+        );
+      }
+
+      if (result) {
+        try {
+          sessionStorage.setItem(
+            cacheKey,
+            JSON.stringify({ ...result, ts: Date.now() }),
+          );
+        } catch {
+          // ignore storage errors
+        }
+      }
+      return result;
+    };
+
+    const statNodes = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-repo-stats]"),
+    );
+
+    statNodes.forEach(async (node) => {
+      const githubRepo = node.dataset.githubRepo;
+      const giteeRepo = node.dataset.giteeRepo;
+      if (!githubRepo && !giteeRepo) return;
+
+      const stats = await getRepoStats(githubRepo, giteeRepo);
+      const starsEl = node.querySelector("[data-repo-stars]");
+      const forksEl = node.querySelector("[data-repo-forks]");
+
+      if (stats) {
+        if (starsEl) starsEl.textContent = formatCount(stats.stars);
+        if (forksEl) forksEl.textContent = formatCount(stats.forks);
+      } else if (node.dataset.hasFallback !== "true") {
+        node.classList.add("hidden");
+      }
+    });
+  });
+</script>

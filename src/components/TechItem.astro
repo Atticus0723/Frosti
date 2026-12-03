@@ -1,46 +1,119 @@
 ---
 // src/components/TechItem.astro
 import { Icon } from "astro-icon/components";
-import type { TechItem } from "@/data/techStack";
+import type { TechItem, TechLevel } from "@/data/techStack";
 
 interface Props extends TechItem {}
 
-const { name, icon, color, level, useText, iconText } = Astro.props;
+const { name, icon, color, level, iconImg, useText, iconText } = Astro.props;
 
-const levelMap: Record<number, string> = {
+const levelMap: Record<TechLevel, string> = {
   1: "入门",
-  2: "了解",
-  3: "熟悉",
-  4: "熟练",
-  5: "资深",
+  2: "熟悉",
+  3: "熟练",
+  4: "精通",
 };
+
+const segments: TechLevel[] = [1, 2, 3, 4];
+
+const tierStyleMap: Record<
+  TechLevel,
+  { cardHover: string; barActive: string; badge: string }
+> = {
+  4: {
+    cardHover: "hover:border-primary/50",
+    barActive: "bg-primary",
+    badge: "bg-primary/20 text-primary font-semibold",
+  },
+  3: {
+    cardHover: "hover:border-primary/40",
+    barActive: "bg-primary/75",
+    badge: "bg-primary/15 text-primary",
+  },
+  2: {
+    cardHover: "hover:border-primary/25",
+    barActive: "bg-primary/45",
+    badge: "bg-primary/10 text-base-content/75",
+  },
+  1: {
+    cardHover: "hover:border-base-content/20",
+    barActive: "bg-base-content/30",
+    badge: "bg-base-300/75 text-base-content/60",
+  },
+};
+
+const tierStyle = tierStyleMap[level];
 ---
 
-<div class="flex items-center gap-4 py-2">
-  <!-- 图标区域 -->
-  <div class="w-8 h-8 flex-shrink-0 flex items-center justify-center text-xl" style={`color: ${color}`}>
-    {useText ? (
-      <span class="text-xs font-bold border border-current rounded p-0.5">{iconText}</span>
-    ) : (
-      <Icon name={icon} class="w-6 h-6" />
-    )}
-  </div>
-  
-  <!-- 技术名称 -->
-  <div class="w-36 min-w-0 flex-shrink-0 text-sm font-medium break-words" title={name}>
-    {name}
+<div
+  class:list={[
+    "group rounded-xl bg-base-200/60 hover:bg-base-200 border border-base-300/80 p-3 flex flex-col gap-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm min-w-0",
+    tierStyle.cardHover,
+  ]}
+>
+  <!-- 第一行：品牌图标 + 技术名称 -->
+  <div class="flex items-center gap-2.5 min-w-0">
+    <div
+      class="w-8 h-8 rounded-lg bg-base-100 border border-base-300/70 flex-shrink-0 flex items-center justify-center shadow-sm"
+      style={color !== "currentColor" ? `color: ${color}` : undefined}
+    >
+      {
+        iconImg ? (
+          <img
+            src={iconImg}
+            alt={name}
+            width="22"
+            height="22"
+            loading="lazy"
+            class="w-5 h-5 object-contain rounded-sm bg-white p-0.5"
+          />
+        ) : useText ? (
+          <span class="font-mono text-[10px] font-bold tracking-tight text-primary">
+            {iconText}
+          </span>
+        ) : (
+          <Icon name={icon} class="w-5 h-5 text-current" />
+        )
+      }
+    </div>
+
+    <div
+      class="text-sm font-medium text-base-content truncate leading-snug"
+      title={name}
+    >
+      {name}
+    </div>
   </div>
 
-  <!-- 进度条 -->
-  <div class="flex-1 min-w-8 bg-base-300 rounded-full h-2.5 overflow-hidden">
-    <div 
-      class="bg-primary h-2.5 rounded-full transition-all duration-500" 
-      style={`width: ${(level / 5) * 100}%`}
-    ></div>
-  </div>
+  <!-- 第二行：4 格分段信号条 + 等级标签 -->
+  <div class="flex items-center gap-2.5">
+    <div
+      class="flex-1 flex items-center gap-1"
+      role="meter"
+      aria-label={`${name} 熟练度`}
+      aria-valuemin="1"
+      aria-valuemax="4"
+      aria-valuenow={level}
+    >
+      {
+        segments.map((step) => (
+          <span
+            class:list={[
+              "h-1.5 flex-1 rounded-full transition-colors duration-200",
+              step <= level ? tierStyle.barActive : "bg-base-300",
+            ]}
+          />
+        ))
+      }
+    </div>
 
-  <!-- 等级文字 -->
-  <div class="w-10 flex-shrink-0 text-right text-xs text-base-content/70">
-    {levelMap[level]}
+    <span
+      class:list={[
+        "text-[11px] font-medium px-1.5 py-0.5 rounded-md shrink-0 leading-none",
+        tierStyle.badge,
+      ]}
+    >
+      {levelMap[level]}
+    </span>
   </div>
 </div>

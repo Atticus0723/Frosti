@@ -3,12 +3,11 @@ import { Icon } from "astro-icon/components";
 import MainCard from "@/components/MainCard.astro";
 import TechSection from "@/components/TechSection.astro";
 import {
-  engineeringTech,
-  frontendLibs,
+  aiCodingTech,
+  backendTech,
+  devopsTech,
   frontendTech,
   gisTech,
-  others,
-  visualizationTech,
 } from "@/data/techStack";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
@@ -16,7 +15,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 <BaseLayout title="About">
   <MainCard
     title="关于我"
-    description="关于我"
+    description="GIS 全栈开发工程师的个人简介与技术栈"
     textOverlay="ABOUT"
     infoIcon="lucide:user"
   >
@@ -42,7 +41,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         <div class="flex-1 text-center md:text-left">
           <h1 class="text-3xl md:text-4xl font-bold mb-2">Atticus</h1>
           <p class="text-xl text-base-content/80 mb-4">
-            Developer & Open-Source Enthusiast
+            GIS 全栈开发工程师 / Learning AI Agent
           </p>
 
           <div
@@ -50,7 +49,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           >
             <!-- GitHub 按钮：更新链接 -->
             <a
-              href="https://github.com/Attcius"
+              href="https://github.com/Atticus0723"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-sm btn-outline gap-2"
@@ -60,7 +59,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             </a>
 
             <a
-              href="https://gitee.com/zoey0723"
+              href="https://gitee.com/Atticus0723"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-sm btn-outline gap-2"
@@ -92,8 +91,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           </div>
 
           <p class="text-base-content/80">
-            你好！我是 Atticus，一个地理信息系统专业学生，专注于 GIS
-            开发、前端技术和开源项目。
+            你好！我是 Atticus，一名 GIS 全栈开发工程师，专注于 WebGIS、空间数据服务与前后端全栈应用开发，目前正在深入学习 AI Agent，探索智能体与地理空间场景的结合。
           </p>
         </div>
       </section>
@@ -106,7 +104,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         </h2>
 
         <GitHubStats
-          username="Attcius"
+          username="Atticus0723"
           showLanguages={false}
           showCommitGraph={true}
         />
@@ -114,41 +112,52 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
       <!-- Tech Stack -->
       <section>
-        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-          <Icon name="lucide:code-2" class="w-6 h-6 text-primary" />
-          <span>技术栈</span>
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="text-2xl font-bold flex items-center gap-2">
+            <Icon name="lucide:code-2" class="w-6 h-6 text-primary" />
+            <span>技术栈</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-base-content/70">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-1.5 rounded-full bg-primary"></span>精通
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-1.5 rounded-full bg-primary/75"></span>熟练
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-1.5 rounded-full bg-primary/45"></span>熟悉
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-1.5 rounded-full bg-base-content/30"></span>入门
+            </span>
+          </div>
+        </div>
 
         <div class="space-y-8">
           <TechSection
-            title="Web 基础与语言"
-            iconName="lucide:layout"
-            items={frontendTech}
-          />
-          <TechSection
-            title="前端框架与生态"
-            iconName="lucide:boxes"
-            items={frontendLibs}
-          />
-          <TechSection
-            title="数据可视化与图形"
-            iconName="lucide:layers"
-            items={visualizationTech}
-          />
-          <TechSection
-            title="GIS 与空间数据"
+            title="WebGIS 与空间引擎"
             iconName="lucide:map"
             items={gisTech}
           />
           <TechSection
-            title="工程化与协作"
-            iconName="lucide:wrench"
-            items={engineeringTech}
+            title="前端开发与可视化"
+            iconName="lucide:layout"
+            items={frontendTech}
           />
           <TechSection
-            title="其他（服务端、数据库与部署）"
-            iconName="lucide:server"
-            items={others}
+            title="后端与空间数据库"
+            iconName="lucide:database"
+            items={backendTech}
+          />
+          <TechSection
+            title="AI 编程"
+            iconName="lucide:bot"
+            items={aiCodingTech}
+          />
+          <TechSection
+            title="工程化与运维部署"
+            iconName="lucide:wrench"
+            items={devopsTech}
           />
         </div>
       </section>

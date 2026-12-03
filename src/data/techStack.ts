@@ -1,8 +1,11 @@
+export type TechLevel = 1 | 2 | 3 | 4;
+
 export interface TechItem {
   name: string;
   icon: string;
   color: string;
-  level: number;
+  level: TechLevel;
+  iconImg?: string;
   useText?: boolean;
   iconText?: string;
 }
@@ -10,83 +13,68 @@ export interface TechItem {
 function tech(
   name: string,
   icon: string,
-  level: number,
-  color = "oklch(0.65 0.2 250)",
+  level: TechLevel,
+  color = "currentColor",
+  extra?: Partial<Pick<TechItem, "iconImg" | "useText" | "iconText">>,
 ): TechItem {
-  return { name, icon, color, level };
+  return { name, icon, color, level, ...extra };
 }
 
-export const frontendTech: TechItem[] = [
-  tech("HTML / CSS", "simple-icons:html5", 4, "oklch(0.7 0.2 30)"),
-  tech("JavaScript", "simple-icons:javascript", 4, "oklch(0.8 0.2 80)"),
-  tech("TypeScript", "simple-icons:typescript", 4),
-  tech("Less / Sass", "simple-icons:sass", 3, "oklch(0.7 0.2 330)"),
-  tech("原子化 CSS", "lucide:layout", 3),
-  tech("Flex / Grid 与移动端适配", "lucide:layout", 3),
-  tech("HTTP / Web API", "lucide:code-2", 3),
-  tech("WebSocket / SSE", "lucide:code-2", 3),
-];
-
-export const frontendLibs: TechItem[] = [
-  tech("Vue2/3", "simple-icons:vuedotjs", 4, "oklch(0.65 0.2 150)"),
-  tech("React 19", "simple-icons:react", 2),
-  tech("Vue Router", "lucide:boxes", 4),
-  tech("Pinia", "lucide:boxes", 4),
-  tech("Axios", "simple-icons:axios", 4),
-  tech("Element Plus", "lucide:layout", 4),
-  tech("Vant", "lucide:layout", 2),
-  tech("Uniapp", "lucide:layout", 3),
-  tech("Astro", "simple-icons:astro", 2),
-];
-
-export const visualizationTech: TechItem[] = [
-  tech("ECharts", "simple-icons:apacheecharts", 3, "oklch(0.7 0.2 280)"),
-  tech("AntV", "lucide:scan", 3),
-  tech("可视化大屏与图表联动", "lucide:layout", 3),
-  tech("three.js", "lucide:box", 3),
-  tech("WebGL", "lucide:box", 2),
-];
-
 export const gisTech: TechItem[] = [
-  tech("GIS 基础", "lucide:globe", 3, "oklch(0.6 0.2 160)"),
-  tech("OGC 标准协议", "lucide:file-cog", 4),
-  tech("空间分析", "lucide:scan", 3),
-  tech("OpenLayers", "simple-icons:openlayers", 4, "oklch(0.6 0.2 200)"),
-  tech("Cesium", "simple-icons:cesium", 3, "oklch(0.7 0.15 60)"),
-  tech("Turf.js", "lucide:scan", 3),
-  tech("GeoScene Maps SDK", "simple-icons:esri", 3),
-  tech("SuperMap iClient", "lucide:map-pinned", 3),
-  tech("3D Tiles", "lucide:box", 2),
-  tech("GeoJSON / GML / WKT", "lucide:file-cog", 3),
-  tech("坐标系与投影转换", "lucide:globe", 3),
-  tech("QGIS / ArcGIS Pro", "lucide:map-pinned", 4),
-  tech("GeoServer", "lucide:server", 3),
-  tech("GeoScene Enterprise / Pro", "lucide:server", 3),
-  tech("SuperMap iServer", "lucide:server", 3),
-  tech("PostGIS 空间 SQL", "simple-icons:postgresql", 3),
-  tech("遥感基础", "lucide:satellite", 1),
+  tech("OpenLayers", "logos:openlayers", 3),
+  tech("OGC 标准协议", "", 3, "currentColor", {
+    useText: true,
+    iconText: "OGC",
+  }),
+  tech("QGIS / ArcGIS Pro", "simple-icons:qgis", 3, "#589632"),
+  tech("Cesium", "simple-icons:cesium", 2, "#6DABE4"),
+  tech("Turf.js", "turf", 2),
+  tech("GeoServer", "", 2, "currentColor", { iconImg: "/geoserver.png" }),
+  tech("GeoScene Maps SDK", "simple-icons:esri", 2, "#0079C1"),
+  tech("GeoScene Enterprise / Pro", "simple-icons:arcgis", 2, "#2C7AC3"),
+  tech("SuperMap iClient", "supermap", 2),
+  tech("SuperMap iServer", "supermap", 2),
+  tech("GeoJSON / GML / WKT", "lucide:braces", 2, "#0EA5E9"),
+  tech("坐标系与投影转换", "lucide:globe", 2, "#38BDF8"),
+  tech("3D Tiles", "lucide:box", 1, "#8B5CF6"),
 ];
 
-export const engineeringTech: TechItem[] = [
-  tech("Vite", "simple-icons:vite", 4),
-  tech("Webpack", "simple-icons:webpack", 4),
-  tech("Git", "simple-icons:git", 4),
-  tech("ESLint", "lucide:file-cog", 4),
-  tech("Prettier", "lucide:code-2", 4),
-  tech("Figma 设计稿还原", "lucide:layout", 4),
-  tech("前后端接口联调", "lucide:code-2", 4),
-  tech("Codex", "lucide:bot", 4),
-  tech("Claude Code", "lucide:bot", 4),
-  tech("MCP / Skill", "lucide:bot", 3),
+export const frontendTech: TechItem[] = [
+  tech("HTML / CSS", "logos:html-5", 3),
+  tech("JavaScript", "logos:javascript", 3),
+  tech("TypeScript", "logos:typescript-icon", 3),
+  tech("Vue 2/3", "logos:vue", 3),
+  tech("Vue Router", "lucide:route", 3, "#41B883"),
+  tech("Pinia", "logos:pinia", 3),
+  tech("Axios", "simple-icons:axios", 3, "#7C5CFA"),
+  tech("Element Plus", "logos:element", 3),
+  tech("Less / Sass", "logos:sass", 2),
+  tech("Tailwind CSS / DaisyUI", "logos:tailwindcss-icon", 2),
+  tech("Astro", "simple-icons:astro", 2, "#FF5D01"),
+  tech("ECharts", "simple-icons:apacheecharts", 2, "#E43961"),
+  tech("WebGL", "simple-icons:webgl", 1, "#E05252"),
 ];
 
-export const others: TechItem[] = [
-  tech("Node.js", "simple-icons:nodedotjs", 2, "oklch(0.7 0.2 140)"),
-  tech("Python / ArcPy", "lucide:code-2", 2),
-  tech("PostgreSQL", "simple-icons:postgresql", 4),
-  tech("MySQL", "lucide:server", 4),
-  tech("Linux", "lucide:server", 2),
-  tech("Docker", "simple-icons:docker", 2),
-  tech("Nginx", "simple-icons:nginx", 2),
-  tech("服务器部署", "lucide:cloud", 3),
+export const backendTech: TechItem[] = [
+  tech("PostgreSQL", "logos:postgresql", 3),
+  tech("PostGIS 空间 SQL", "simple-icons:postgresql", 2, "#14B8A6"),
+  tech("Node.js", "logos:nodejs-icon", 1),
+  tech("Express", "simple-icons:express", 1),
+  tech("WebSocket / SSE", "lucide:radio", 1, "#06B6D4"),
+  tech("Python / ArcPy", "logos:python", 1),
+];
+
+export const aiCodingTech: TechItem[] = [
+  tech("Codex", "simple-icons:openai", 3),
+  tech("Claude Code", "logos:claude-icon", 3),
+  tech("MCP / Skill", "mcp", 2),
+];
+
+export const devopsTech: TechItem[] = [
+  tech("Vite", "logos:vitejs", 3),
+  tech("Git", "logos:git-icon", 3),
+  tech("ESLint / Prettier", "logos:eslint", 3),
+  tech("Linux", "logos:linux-tux", 1),
+  tech("Docker", "logos:docker-icon", 1),
+  tech("Nginx", "simple-icons:nginx", 1, "#009639"),
 ];

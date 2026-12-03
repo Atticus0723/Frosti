@@ -1,4 +1,5 @@
 ---
+import { t } from "@config";
 import type { TOCBarProps } from "@interfaces/data";
 import { Icon } from "astro-icon/components";
 import Card from "../temple/Card.astro";
@@ -10,10 +11,14 @@ const { headings = [], showTOC = true } = Astro.props as TOCBarProps;
 
 {
   showTOC && headings.length > 0 && (
-    <div id="toc-container" class="mt-4 z-10 md:max-h-[calc(100vh-2rem)] ">
+    <div id="toc-container" class="z-10 max-h-[calc(100vh-2rem)]">
       <Card>
         <div class="p-4">
-          <nav class="toc-nav max-h-[calc(100vh-200px)] overflow-y-auto scrollbar-none relative">
+          <div class="flex items-center gap-2 text-sm font-semibold text-base-content/75 pb-3 mb-2 border-b border-base-300/60">
+            <Icon name="lucide:list" class="w-4 h-4 text-primary" />
+            <span>{t("label.tableOfContents")}</span>
+          </div>
+          <nav class="toc-nav max-h-[calc(100vh-8rem)] overflow-y-auto scrollbar-none relative">
             {/* Animated active indicator - now moved outside the ul structure */}
             <div
               id="active-indicator"
